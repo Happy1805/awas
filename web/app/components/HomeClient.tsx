@@ -1,0 +1,29 @@
+"use client";
+import { motion } from "framer-motion"; import Voice, { chime } from "./Voice"; import Demo from "./Demo";
+const feats = [["🚪", "Visitor approval", "Guard logs the visitor. You approve from your phone in seconds.", "var(--blue)"], ["🔑", "Guest codes", "Give guests a 6-digit code. The guard verifies it at the gate.", "var(--orange)"], ["💳", "Bills and UPI", "Maintenance bills made every month, paid by UPI, receipt saved.", "var(--green)"], ["🛠️", "Complaints", "Raise with a photo and track it until it is fixed.", "var(--sun)"], ["📢", "Notices", "Announcements reach every resident with a push alert.", "var(--blue)"], ["📦", "Parcels", "Guard logs the parcel with a photo. You get told at once.", "var(--orange)"], ["🏊", "Facility booking", "Book the clubhouse or hall by the hour. No double bookings.", "var(--green)"], ["🏢", "Many societies", "Every society's data is kept completely separate.", "var(--sun)"]];
+const roles = [["Residents", "Approve visitors, pay bills, book facilities", "/resident"], ["Security guards", "Log visitors, verify codes, hand over parcels", "/guard"], ["Accountants", "Create bills, track every payment", "/accounts"], ["Facility managers", "Resolve complaints and upkeep", "/facility"], ["Society admins", "Manage people, notices and fees", "/society"]];
+const Reveal = ({ children, d = 0 }: { children: React.ReactNode; d?: number }) => <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: .6, delay: d }}>{children}</motion.div>;
+export default function Home({ c }: { c: Record<string, string> }) { return (<>
+  <header className="nav"><div className="navin"><a href="#top" className="navbrand"><img src="/logo.png" alt="" width={40} height={40} />AwasConnect</a>
+    <nav className="navlinks" aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#roles">Who uses it</a><a href="#demo">Book a demo</a></nav>
+    <div className="navcta"><a className="btn sm ghost" href="/login">Log in</a><a className="btn sm" href="#demo" onClick={chime}>Book a demo</a></div></div></header>
+  <section id="top" className="hero2"><div className="wrap herogrid">
+    <div><motion.span className="eyebrow" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>{c.heroEyebrow}</motion.span>
+      <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 }}>{c.heroTitle} <span className="grad">{c.heroAccent}</span></motion.h1>
+      <motion.p className="lead" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .25 }}>{c.heroLead}</motion.p>
+      <motion.div className="ctas" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .4 }}><a className="btn" href="#demo" onClick={chime}>Book a demo</a><Voice /></motion.div>
+      <ul className="chips"><li>Android and iOS app</li><li>Pay maintenance by UPI</li><li>Instant gate alerts</li></ul></div>
+    <motion.div className="visual" initial={{ opacity: 0, scale: .8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 90, damping: 14, delay: .2 }}>
+      <div className="ring" /><img className="logo" src="/logo.png" alt="AwasConnect" />
+      <div className="fcard f1"><span>✅</span>Ramesh at the gate: Approved</div><div className="fcard f2"><span>💳</span>Maintenance paid by UPI</div><div className="fcard f3"><span>📦</span>Parcel arrived for A-101</div></motion.div></div></section>
+  <section id="features" className="sec"><div className="wrap"><Reveal><div className="sechead"><h2>{c.featuresTitle}</h2><p>{c.featuresSub}</p></div></Reveal>
+    <div className="grid4">{feats.map(([i, t, d, c], k) => <Reveal key={t} d={(k % 4) * .08}><div className="card" style={{ ["--c" as any]: c }}><div className="ico">{i}</div><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div></div></section>
+  <section id="how" className="sec alt"><div className="wrap"><Reveal><div className="sechead"><h2>{c.howTitle}</h2><p>{c.howSub}</p></div></Reveal>
+    <div className="steps">{[["Guard logs the visitor", "Name and flat are entered in the guard's app."], ["Resident approves", "A push alert reaches the resident's phone. One tap to allow or reject."], ["Gate opens, record saved", "The guard sees the answer at once. Every entry is kept in the gate history."]].map(([t, d], k) => <Reveal key={t} d={k * .12}><div className="step"><div className="num">{k + 1}</div><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div></div></section>
+  <section id="roles" className="sec"><div className="wrap"><Reveal><div className="sechead"><h2>{c.rolesTitle}</h2><p>{c.rolesSub}</p></div></Reveal>
+    <div className="grid4">{roles.map(([t, d, h], k) => <Reveal key={t} d={k * .06}><a href={h} className="card linkcard" style={{ ["--c" as any]: ["var(--blue)", "var(--orange)", "var(--green)", "var(--sun)", "var(--navy)"][k] }}><h3>{t}</h3><p>{d}</p><b>Open portal →</b></a></Reveal>)}</div></div></section>
+  <section className="sec alt"><div className="wrap demogrid"><Reveal><h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 900, letterSpacing: "-.02em" }}>{c.demoTitle}</h2>
+      <p style={{ color: "var(--muted)", fontSize: "1.1rem", margin: "1rem 0 1.5rem" }}>{c.demoText}</p>
+      <ul className="ticks"><li>Set up in days, not months</li><li>Works for small and large societies</li><li>Your data stays separate and private</li></ul></Reveal><Reveal d={.1}><Demo /></Reveal></div></section>
+  <footer className="footer"><div className="wrap foot"><a href="#top" className="navbrand"><img src="/logo.png" alt="" width={40} height={40} />AwasConnect</a><nav aria-label="Footer"><a href="#features">Features</a><a href="#how">How it works</a><a href="/login">Log in</a><a href="#demo">Book a demo</a></nav><small>© {new Date().getFullYear()} AwasConnect. {c.footerNote}</small></div></footer>
+</>); }

@@ -1,0 +1,2 @@
+export default function AuthShell({ children }: { children: React.ReactNode }) {
+  return <div className="auth"><aside className="authside"><a href="/" className="navbrand"><img src="/logo.png" alt="" width={40} height={40} />AwasConnect</a><img className="big" src="/logo.png" alt="" /><p>Gate, bills, complaints and notices for your society, in one place.</p></aside><section className="authmain">{children}</section></div>; }

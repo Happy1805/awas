@@ -1,0 +1,56 @@
+# Production on one Linux server with a domain. Copy .env.example to .env, fill it in, then:
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Caddy gets and renews HTTPS certificates by itself. Point WEB_DOMAIN and API_DOMAIN (DNS A records) at this server first.
+services:
+  db:
+    image: mysql:8
+    restart: unless-stopped
+    environment: { MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}", MYSQL_DATABASE: awas }
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck: { test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"], interval: 5s, timeout: 5s, retries: 30 }
+  redis: { image: redis:7, restart: unless-stopped }
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: mysql://root:${DB_PASSWORD}@db:3306/awas
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (32+ random characters) in .env}
+      CORS_ORIGIN: https://${WEB_DOMAIN:?set WEB_DOMAIN}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      WEB_URL: https://${WEB_DOMAIN}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+      WHATSAPP_PHONE_ID: ${WHATSAPP_PHONE_ID:-}
+      WHATSAPP_TEMPLATE: ${WHATSAPP_TEMPLATE:-}
+      WHATSAPP_LANG: ${WHATSAPP_LANG:-en}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_KEY: ${S3_KEY:-}
+      S3_SECRET: ${S3_SECRET:-}
+      S3_REGION: ${S3_REGION:-auto}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      FIREBASE_SERVICE_ACCOUNT_FILE: /secrets/firebase.json
+    volumes: ["./secrets:/secrets:ro"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+  web:
+    build:
+      context: ./web
+      args: { NEXT_PUBLIC_API: "https://${API_DOMAIN:?set API_DOMAIN}" }
+    restart: unless-stopped
+    environment: { API_INTERNAL: "http://api:4000", WEB_URL: "https://${WEB_DOMAIN}" }
+    depends_on: [api]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { WEB_DOMAIN: "${WEB_DOMAIN}", API_DOMAIN: "${API_DOMAIN}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    depends_on: [web, api]
+volumes: { dbdata: {}, caddy_data: {} }

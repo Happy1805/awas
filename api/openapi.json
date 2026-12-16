@@ -1,0 +1,3060 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "AwasConnect API",
+  "version": "1.0.0",
+  "description": "One REST API for the web portals and the mobile app. Log in at POST /auth/login, then click Authorize and paste the token. Request bodies are listed in src/index.ts (zod schemas)."
+ },
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "JWT"
+   }
+  }
+ },
+ "paths": {
+  "/auth/login": {
+   "post": {
+    "summary": "POST /auth/login",
+    "tags": [
+     "auth"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/refresh": {
+   "post": {
+    "summary": "POST /auth/refresh",
+    "tags": [
+     "auth"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/logout": {
+   "post": {
+    "summary": "POST /auth/logout",
+    "tags": [
+     "auth"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/forgot": {
+   "post": {
+    "summary": "POST /auth/forgot",
+    "tags": [
+     "auth"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/reset": {
+   "post": {
+    "summary": "POST /auth/reset",
+    "tags": [
+     "auth"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/seo/{page}": {
+   "get": {
+    "summary": "GET /seo/:page",
+    "tags": [
+     "seo"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "parameters": [
+     {
+      "name": "page",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "put": {
+    "summary": "PUT /seo/:page",
+    "tags": [
+     "seo"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "page",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/seo": {
+   "get": {
+    "summary": "GET /seo",
+    "tags": [
+     "seo"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/devices": {
+   "post": {
+    "summary": "POST /devices",
+    "tags": [
+     "devices"
+    ],
+    "description": "Allowed roles: any logged-in user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/devices/{token}": {
+   "delete": {
+    "summary": "DELETE /devices/:token",
+    "tags": [
+     "devices"
+    ],
+    "description": "Allowed roles: any logged-in user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/flats/{flat}/exists": {
+   "get": {
+    "summary": "GET /flats/:flat/exists",
+    "tags": [
+     "flats"
+    ],
+    "description": "Allowed roles: GUARD",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "flat",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/visitors": {
+   "post": {
+    "summary": "POST /visitors",
+    "tags": [
+     "visitors"
+    ],
+    "description": "Allowed roles: GUARD",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /visitors",
+    "tags": [
+     "visitors"
+    ],
+    "description": "Allowed roles: GUARD,ADMIN,RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/visitors/{id}": {
+   "patch": {
+    "summary": "PATCH /visitors/:id",
+    "tags": [
+     "visitors"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/visitors/{id}/checkout": {
+   "post": {
+    "summary": "POST /visitors/:id/checkout",
+    "tags": [
+     "visitors"
+    ],
+    "description": "Allowed roles: GUARD",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bills/generate": {
+   "post": {
+    "summary": "POST /bills/generate",
+    "tags": [
+     "bills"
+    ],
+    "description": "Allowed roles: ADMIN,ACCOUNTANT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bills": {
+   "get": {
+    "summary": "GET /bills",
+    "tags": [
+     "bills"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN,ACCOUNTANT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/bills/summary": {
+   "get": {
+    "summary": "GET /bills/summary",
+    "tags": [
+     "bills"
+    ],
+    "description": "Allowed roles: ADMIN,ACCOUNTANT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/bills/{id}/receipt": {
+   "get": {
+    "summary": "GET /bills/:id/receipt",
+    "tags": [
+     "bills"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN,ACCOUNTANT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/bills/{id}/pay": {
+   "post": {
+    "summary": "POST /bills/:id/pay",
+    "tags": [
+     "bills"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/payments/verify": {
+   "post": {
+    "summary": "POST /payments/verify",
+    "tags": [
+     "payments"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/webhooks/razorpay": {
+   "post": {
+    "summary": "POST /webhooks/razorpay",
+    "tags": [
+     "webhooks"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tenants": {
+   "post": {
+    "summary": "POST /tenants",
+    "tags": [
+     "tenants"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /tenants",
+    "tags": [
+     "tenants"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/leads": {
+   "post": {
+    "summary": "POST /leads",
+    "tags": [
+     "leads"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /leads",
+    "tags": [
+     "leads"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/leads/{id}": {
+   "patch": {
+    "summary": "PATCH /leads/:id",
+    "tags": [
+     "leads"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tenants/{id}": {
+   "patch": {
+    "summary": "PATCH /tenants/:id",
+    "tags": [
+     "tenants"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tenants/{id}/extend": {
+   "post": {
+    "summary": "POST /tenants/:id/extend",
+    "tags": [
+     "tenants"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/revenue": {
+   "get": {
+    "summary": "GET /revenue",
+    "tags": [
+     "revenue"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/tenants/{id}/payment-link": {
+   "post": {
+    "summary": "POST /tenants/:id/payment-link",
+    "tags": [
+     "tenants"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tenant": {
+   "get": {
+    "summary": "GET /tenant",
+    "tags": [
+     "tenant"
+    ],
+    "description": "Allowed roles: ADMIN,ACCOUNTANT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/tenant/fee": {
+   "patch": {
+    "summary": "PATCH /tenant/fee",
+    "tags": [
+     "tenant"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/users": {
+   "get": {
+    "summary": "GET /users",
+    "tags": [
+     "users"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "POST /users",
+    "tags": [
+     "users"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/users/bulk": {
+   "post": {
+    "summary": "POST /users/bulk",
+    "tags": [
+     "users"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/change-password": {
+   "post": {
+    "summary": "POST /auth/change-password",
+    "tags": [
+     "auth"
+    ],
+    "description": "Allowed roles: any logged-in user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/users/{id}/reset-password": {
+   "post": {
+    "summary": "POST /users/:id/reset-password",
+    "tags": [
+     "users"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/admins/{id}/reset-password": {
+   "post": {
+    "summary": "POST /admins/:id/reset-password",
+    "tags": [
+     "admins"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/users/{id}": {
+   "delete": {
+    "summary": "DELETE /users/:id",
+    "tags": [
+     "users"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/uploads/sign": {
+   "post": {
+    "summary": "POST /uploads/sign",
+    "tags": [
+     "uploads"
+    ],
+    "description": "Allowed roles: RESIDENT,GUARD,ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/parcels": {
+   "post": {
+    "summary": "POST /parcels",
+    "tags": [
+     "parcels"
+    ],
+    "description": "Allowed roles: GUARD",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /parcels",
+    "tags": [
+     "parcels"
+    ],
+    "description": "Allowed roles: GUARD,RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/parcels/{id}/collect": {
+   "post": {
+    "summary": "POST /parcels/:id/collect",
+    "tags": [
+     "parcels"
+    ],
+    "description": "Allowed roles: GUARD",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/guests": {
+   "post": {
+    "summary": "POST /guests",
+    "tags": [
+     "guests"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /guests",
+    "tags": [
+     "guests"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/guests/{id}": {
+   "delete": {
+    "summary": "DELETE /guests/:id",
+    "tags": [
+     "guests"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/guests/verify": {
+   "post": {
+    "summary": "POST /guests/verify",
+    "tags": [
+     "guests"
+    ],
+    "description": "Allowed roles: GUARD",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/facilities": {
+   "get": {
+    "summary": "GET /facilities",
+    "tags": [
+     "facilities"
+    ],
+    "description": "Allowed roles: any logged-in user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "POST /facilities",
+    "tags": [
+     "facilities"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/facilities/{id}": {
+   "delete": {
+    "summary": "DELETE /facilities/:id",
+    "tags": [
+     "facilities"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/facilities/{id}/slots": {
+   "get": {
+    "summary": "GET /facilities/:id/slots",
+    "tags": [
+     "facilities"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/bookings": {
+   "post": {
+    "summary": "POST /bookings",
+    "tags": [
+     "bookings"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /bookings",
+    "tags": [
+     "bookings"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/bookings/{id}": {
+   "delete": {
+    "summary": "DELETE /bookings/:id",
+    "tags": [
+     "bookings"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/family": {
+   "get": {
+    "summary": "GET /family",
+    "tags": [
+     "family"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "POST /family",
+    "tags": [
+     "family"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/family/{id}": {
+   "delete": {
+    "summary": "DELETE /family/:id",
+    "tags": [
+     "family"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/vehicles": {
+   "get": {
+    "summary": "GET /vehicles",
+    "tags": [
+     "vehicles"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "POST /vehicles",
+    "tags": [
+     "vehicles"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/vehicles/{id}": {
+   "delete": {
+    "summary": "DELETE /vehicles/:id",
+    "tags": [
+     "vehicles"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/vehicles/lookup": {
+   "get": {
+    "summary": "GET /vehicles/lookup",
+    "tags": [
+     "vehicles"
+    ],
+    "description": "Allowed roles: GUARD",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/dashboard": {
+   "get": {
+    "summary": "GET /dashboard",
+    "tags": [
+     "dashboard"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/complaints": {
+   "post": {
+    "summary": "POST /complaints",
+    "tags": [
+     "complaints"
+    ],
+    "description": "Allowed roles: RESIDENT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /complaints",
+    "tags": [
+     "complaints"
+    ],
+    "description": "Allowed roles: RESIDENT,ADMIN,FACILITY",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/complaints/{id}": {
+   "patch": {
+    "summary": "PATCH /complaints/:id",
+    "tags": [
+     "complaints"
+    ],
+    "description": "Allowed roles: ADMIN,FACILITY",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/notices": {
+   "post": {
+    "summary": "POST /notices",
+    "tags": [
+     "notices"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "GET /notices",
+    "tags": [
+     "notices"
+    ],
+    "description": "Allowed roles: any logged-in user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/notices/{id}": {
+   "delete": {
+    "summary": "DELETE /notices/:id",
+    "tags": [
+     "notices"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/content": {
+   "get": {
+    "summary": "GET /content",
+    "tags": [
+     "content"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    }
+   },
+   "put": {
+    "summary": "PUT /content",
+    "tags": [
+     "content"
+    ],
+    "description": "Allowed roles: SUPER_ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/me": {
+   "get": {
+    "summary": "GET /me",
+    "tags": [
+     "me"
+    ],
+    "description": "Allowed roles: any logged-in user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   },
+   "patch": {
+    "summary": "PATCH /me",
+    "tags": [
+     "me"
+    ],
+    "description": "Allowed roles: any logged-in user",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/register": {
+   "post": {
+    "summary": "POST /register",
+    "tags": [
+     "register"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/users/{id}/approve": {
+   "post": {
+    "summary": "POST /users/:id/approve",
+    "tags": [
+     "users"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tenant/join-code": {
+   "post": {
+    "summary": "POST /tenant/join-code",
+    "tags": [
+     "tenant"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tenant/logo": {
+   "patch": {
+    "summary": "PATCH /tenant/logo",
+    "tags": [
+     "tenant"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/reports/visitors": {
+   "get": {
+    "summary": "GET /reports/visitors",
+    "tags": [
+     "reports"
+    ],
+    "description": "Allowed roles: ADMIN",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/reports/bills": {
+   "get": {
+    "summary": "GET /reports/bills",
+    "tags": [
+     "reports"
+    ],
+    "description": "Allowed roles: ADMIN,ACCOUNTANT",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/health": {
+   "get": {
+    "summary": "GET /health",
+    "tags": [
+     "health"
+    ],
+    "description": "Public",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Invalid input"
+     },
+     "401": {
+      "description": "Login required"
+     },
+     "402": {
+      "description": "Society subscription ended"
+     },
+     "403": {
+      "description": "Not allowed"
+     }
+    }
+   }
+  }
+ }
+}

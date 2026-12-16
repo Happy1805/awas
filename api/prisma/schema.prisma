@@ -1,0 +1,251 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  ACCOUNTANT
+  FACILITY
+  GUARD
+  RESIDENT
+}
+
+model Tenant {
+  id          Int      @id @default(autoincrement())
+  name        String
+  maintenance Int      @default(250000)
+  plan        String   @default("TRIAL")
+  price       Int      @default(0)
+  planUntil   DateTime @default(now())
+  suspended   Boolean  @default(false)
+  joinCode    String?  @unique @db.VarChar(12)
+  logoKey     String?  @db.VarChar(80)
+
+  bills    Bill[]
+  users    User[]
+  visitors Visitor[]
+}
+
+model User {
+  id         Int     @id @default(autoincrement())
+  email      String  @unique
+  password   String
+  name       String
+  role       Role
+  tenantId   Int?
+  flat       String?
+  mustChange Boolean @default(false)
+  phone      String? @db.VarChar(10)
+  whatsapp   Boolean @default(false)
+  approved   Boolean @default(true)
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id])
+}
+
+model Visitor {
+  id        Int      @id @default(autoincrement())
+  tenantId  Int
+  flat      String
+  name      String
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+}
+
+model SeoSetting {
+  page        String @id
+  title       String
+  description String @db.Text
+  keywords    String @db.Text
+  ogImage     String @default("")
+  canonical   String @default("")
+  robots      String @default("index,follow")
+  jsonLd      String @db.Text
+}
+
+model DeviceToken {
+  token     String   @id @db.VarChar(255)
+  userId    Int
+  platform  String   @default("android")
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Bill {
+  id        Int       @id @default(autoincrement())
+  tenantId  Int
+  flat      String
+  month     String    @db.VarChar(7)
+  amount    Int
+  status    String    @default("PENDING")
+  orderId   String?   @db.VarChar(64)
+  paymentId String?   @db.VarChar(64)
+  paidAt    DateTime?
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, flat, month])
+  @@index([orderId])
+}
+
+model RefreshToken {
+  id        Int       @id @default(autoincrement())
+  tokenHash String    @unique @db.VarChar(64)
+  userId    Int
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([userId])
+}
+
+model Complaint {
+  id         Int      @id @default(autoincrement())
+  tenantId   Int
+  flat       String
+  userId     Int
+  title      String   @db.VarChar(120)
+  body       String   @db.Text
+  status     String   @default("OPEN")
+  assignedTo Int?
+  note       String?  @db.VarChar(500)
+  photoKey   String?  @db.VarChar(80)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([tenantId, flat])
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  tenantId  Int
+  title     String   @db.VarChar(120)
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+}
+
+model Parcel {
+  id          Int       @id @default(autoincrement())
+  tenantId    Int
+  flat        String
+  courier     String    @db.VarChar(60)
+  photoKey    String?   @db.VarChar(80)
+  status      String    @default("RECEIVED")
+  receivedAt  DateTime  @default(now())
+  collectedAt DateTime?
+
+  @@index([tenantId, flat])
+}
+
+model SubPayment {
+  id        Int      @id @default(autoincrement())
+  tenantId  Int
+  months    Int
+  amount    Int
+  note      String?  @db.VarChar(200)
+  paymentId String?  @unique @db.VarChar(40)
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+}
+
+model Lead {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(80)
+  society   String   @db.VarChar(120)
+  phone     String   @db.VarChar(10)
+  city      String   @db.VarChar(80)
+  flats     Int?
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+}
+
+model Guest {
+  id         Int       @id @default(autoincrement())
+  tenantId   Int
+  flat       String
+  userId     Int
+  name       String    @db.VarChar(80)
+  code       String    @db.VarChar(6)
+  validUntil DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@unique([tenantId, code])
+  @@index([tenantId, flat])
+}
+
+model Facility {
+  id               Int       @id @default(autoincrement())
+  tenantId         Int
+  name             String    @db.VarChar(80)
+  openHour         Int       @default(6)
+  closeHour        Int       @default(22)
+  maxPerFlatPerDay Int       @default(2)
+  bookings         Booking[]
+
+  @@index([tenantId])
+}
+
+model Booking {
+  id         Int    @id @default(autoincrement())
+  tenantId   Int
+  facilityId Int
+  flat       String
+  userId     Int
+  date       String @db.VarChar(10)
+  hour       Int
+
+  facility Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+
+  @@unique([facilityId, date, hour])
+  @@index([tenantId, flat])
+}
+
+model Family {
+  id       Int     @id @default(autoincrement())
+  tenantId Int
+  flat     String
+  userId   Int
+  name     String  @db.VarChar(80)
+  relation String  @db.VarChar(30)
+  phone    String? @db.VarChar(10)
+
+  @@index([tenantId, flat])
+}
+
+model Vehicle {
+  id       Int    @id @default(autoincrement())
+  tenantId Int
+  flat     String
+  userId   Int
+  number   String @db.VarChar(12)
+  type     String @default("CAR")
+
+  @@unique([tenantId, number])
+  @@index([tenantId, flat])
+}
+
+model PasswordReset {
+  id        Int       @id @default(autoincrement())
+  tokenHash String    @unique @db.VarChar(64)
+  userId    Int
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  @@index([userId])
+}
+
+model SiteContent {
+  key   String @id @db.VarChar(40)
+  value String @db.Text
+}
